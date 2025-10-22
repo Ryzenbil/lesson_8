@@ -1,5 +1,12 @@
 package practice;
 
+import com.puppycrawl.tools.checkstyle.checks.LineSeparatorOption;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
+import java.util.Locale;
+
 public class Birthdays {
 
     public static void main(String[] args) {
@@ -8,7 +15,7 @@ public class Birthdays {
         int month = 12;
         int year = 1990;
 
-        System.out.println(collectBirthdays(year, month, day));
+        System.out.println(collectBirthdays(day, month, year));
 
     }
 
@@ -17,7 +24,24 @@ public class Birthdays {
         //TODO реализуйте метод для построения строки в следующем виде
         //0 - 31.12.1990 - Mon
         //1 - 31.12.1991 - Tue
-        
-        return "";
+
+        String result = "";
+        LocalDate birthday = LocalDate.of(day, month, year);
+        LocalDate today = LocalDate.now();
+        String text = "";
+        int i = 0;
+
+        while (!birthday.isAfter(today)) {
+            text = text + i + " - " + birthday.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+                    + " - " + birthday.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.US)
+                    + System.lineSeparator();
+            birthday = birthday.plusYears(1);
+            i++;
+
+        }
+        return text;
     }
 }
+
+
+
